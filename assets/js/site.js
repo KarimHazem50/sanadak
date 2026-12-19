@@ -58,12 +58,12 @@
   var SUB = {
     ar: [
       function () { return 'شامل الاستضافة على الكلاود — رسوم تجهيز ' + money(EGP.setup) + ' مرة واحدة'; },
-      function () { return 'شامل الاستضافة على الكلاود — يعادل ' + money(Math.round(EGP.amounts[1] / 12)) + ' شهريًا، ووفّرت ' + money(EGP.amounts[0] * 12 - EGP.amounts[1]); },
+      function () { return 'شامل الاستضافة على الكلاود — يعادل ' + money(Math.round(EGP.amounts[1] / 12)) + ' شهريًا، ووفّرت ' + money(EGP.amounts[0] * 12 - EGP.amounts[1] + EGP.setup) + ' (شهرين ورسوم التجهيز)'; },
       function () { return '+ ' + money(EGP.cloud) + ' سنويًا اشتراك الكلاود (الاستضافة والنسخ الاحتياطي والتحديثات)'; }
     ],
     en: [
       function () { return 'Cloud hosting included — one-time set-up fee ' + money(EGP.setup); },
-      function () { return 'Cloud hosting included — equals ' + money(Math.round(EGP.amounts[1] / 12)) + ' a month, you save ' + money(EGP.amounts[0] * 12 - EGP.amounts[1]); },
+      function () { return 'Cloud hosting included — equals ' + money(Math.round(EGP.amounts[1] / 12)) + ' a month, you save ' + money(EGP.amounts[0] * 12 - EGP.amounts[1] + EGP.setup) + ' (two months and the set-up fee)'; },
       function () { return '+ ' + money(EGP.cloud) + ' a year cloud subscription (hosting, backups and updates)'; }
     ]
   };
