@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 96" role="img" aria-label="Sanadak Store">
+  <defs>
+    <linearGradient id="ss-color-g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f9f8a"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="#0b1f45"/>
+  <path d="M27 36h42l-4 36a6 6 0 0 1-6 5H37a6 6 0 0 1-6-5z" fill="url(#ss-color-g)"/>
+  <path d="M37 36v-5a11 11 0 0 1 22 0v5" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M40 55c0-4 3.6-6 8-6s7 1.6 7.6 4.4M56 63c0 4-3.6 6-8 6s-7-1.6-7.6-4.4M40.4 55.6C42 59 54 58.6 55.6 62.4" fill="none" stroke="#0b1f45" stroke-width="4" stroke-linecap="round"/>
+  <text x="108" y="48" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="34" font-weight="800" fill="#0b1f45">Sanadak</text>
+  <text x="110" y="80" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="6" fill="#0f9f8a">STORE</text>
+</svg>
