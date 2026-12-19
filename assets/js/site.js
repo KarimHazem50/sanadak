@@ -42,37 +42,62 @@
     });
   });
 
-  // Prices: one package with every feature, paid monthly, yearly or once; in US dollars or Egyptian pounds.
-  var PRICES = {
-    usd: { amounts: [99, 990, 2499], setup: 249, hosting: 399 },
-    egp: { amounts: [2500, 25000, 60000], setup: 5000, hosting: 10000 }
-  };
-  var CUR = { usd: { ar: 'دولار', en: 'USD' }, egp: { ar: 'جنيه', en: 'EGP' } };
+  // Prices are set in Egyptian pounds; the dollar price is the pound price at today's exchange rate.
+  var EGP = { amounts: [5000, 50000, 75000], setup: 5000, cloud: 15000 };
+  var FALLBACK_RATE = 54; // pounds per dollar, used only when the rate service does not answer
+  var rate = { egpPerUsd: FALLBACK_RATE, date: null, live: false };
+  var CUR = { egp: { ar: 'جنيه', en: 'EGP' }, usd: { ar: 'دولار', en: 'USD' } };
   var PER = { ar: ['/ شهريًا', '/ سنويًا', 'مرة واحدة'], en: ['/ month', '/ year', 'one time'] };
+  var currency = 'egp';
   function fmt(n) { return n.toLocaleString('en-US'); }
-  function money(n, c) { return lang === 'ar' ? fmt(n) + ' ' + c : c + ' ' + fmt(n); }
+  function inCur(egp) { return currency === 'egp' ? egp : Math.round(egp / rate.egpPerUsd); }
+  function money(egp) {
+    var c = CUR[currency][lang], n = fmt(inCur(egp));
+    return lang === 'ar' ? n + ' ' + c : c + ' ' + n;
+  }
   var SUB = {
     ar: [
-      function (t, c) { return 'رسوم تجهيز ' + money(t.setup, c) + ' مرة واحدة'; },
-      function (t, c) { return 'يعادل ' + money(Math.round(t.amounts[1] / 12), c) + ' شهريًا — وفّرت ' + money(t.amounts[0] * 12 - t.amounts[1], c); },
-      function (t, c) { return 'بعد السنة الأولى: صيانة اختيارية ' + money(Math.round(t.amounts[2] * 0.2), c) + ' سنويًا'; }
+      function () { return 'شامل الاستضافة على الكلاود — رسوم تجهيز ' + money(EGP.setup) + ' مرة واحدة'; },
+      function () { return 'شامل الاستضافة على الكلاود — يعادل ' + money(Math.round(EGP.amounts[1] / 12)) + ' شهريًا، ووفّرت ' + money(EGP.amounts[0] * 12 - EGP.amounts[1]); },
+      function () { return '+ ' + money(EGP.cloud) + ' سنويًا اشتراك الكلاود (الاستضافة والنسخ الاحتياطي والتحديثات)'; }
     ],
     en: [
-      function (t, c) { return 'One-time set-up fee ' + money(t.setup, c); },
-      function (t, c) { return 'Equals ' + money(Math.round(t.amounts[1] / 12), c) + ' a month — you save ' + money(t.amounts[0] * 12 - t.amounts[1], c); },
-      function (t, c) { return 'After year one: optional upkeep ' + money(Math.round(t.amounts[2] * 0.2), c) + ' a year'; }
+      function () { return 'Cloud hosting included — one-time set-up fee ' + money(EGP.setup); },
+      function () { return 'Cloud hosting included — equals ' + money(Math.round(EGP.amounts[1] / 12)) + ' a month, you save ' + money(EGP.amounts[0] * 12 - EGP.amounts[1]); },
+      function () { return '+ ' + money(EGP.cloud) + ' a year cloud subscription (hosting, backups and updates)'; }
     ]
   };
-  var currency = 'usd';
   function renderPrices() {
-    var t = PRICES[currency], c = CUR[currency][lang];
     document.querySelectorAll('.plan[data-mode]').forEach(function (card) {
       var m = +card.getAttribute('data-mode');
-      card.querySelector('[data-amount]').textContent = fmt(t.amounts[m]);
-      card.querySelector('[data-per]').textContent = c + ' ' + PER[lang][m];
-      card.querySelector('[data-sub]').textContent = SUB[lang][m](t, c);
+      card.querySelector('[data-amount]').textContent = fmt(inCur(EGP.amounts[m]));
+      card.querySelector('[data-per]').textContent = CUR[currency][lang] + ' ' + PER[lang][m];
+      card.querySelector('[data-sub]').textContent = SUB[lang][m]();
     });
-    document.querySelectorAll('[data-hosting]').forEach(function (h) { h.textContent = money(t.hosting, c); });
+    document.querySelectorAll('[data-cloud]').forEach(function (el) { el.textContent = money(EGP.cloud); });
+    var note = document.querySelector('[data-rate-note]');
+    if (note) {
+      note.hidden = currency !== 'usd';
+      var r = rate.egpPerUsd.toFixed(2);
+      note.textContent = lang === 'ar'
+        ? (rate.live ? 'بسعر صرف النهارده' + (rate.date ? ' (' + rate.date + ')' : '') + ': 1 دولار = ' + r + ' جنيه. السعر بالدولار بيتغيّر مع سعر الصرف.' : 'سعر تقريبي: 1 دولار ≈ ' + r + ' جنيه، لأن سعر الصرف مش متاح دلوقتي.')
+        : (rate.live ? "At today's rate" + (rate.date ? ' (' + rate.date + ')' : '') + ': USD 1 = EGP ' + r + '. Dollar prices follow the exchange rate.' : 'Approximate: USD 1 ≈ EGP ' + r + '; the exchange rate is not available right now.');
+    }
+  }
+  // Today's rate, kept for 6 hours so every visit does not ask again.
+  function loadRate() {
+    try {
+      var kept = JSON.parse(localStorage.getItem('sanadak-rate') || 'null');
+      if (kept && Date.now() - kept.at < 6 * 3600 * 1000) { rate = kept.rate; renderPrices(); return; }
+    } catch (e) { }
+    fetch('https://open.er-api.com/v6/latest/EGP').then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.result === 'success' && j.rates && j.rates.USD > 0) {
+        var d = new Date(j.time_last_update_unix * 1000);
+        rate = { egpPerUsd: 1 / j.rates.USD, live: true, date: d.toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) };
+        try { localStorage.setItem('sanadak-rate', JSON.stringify({ at: Date.now(), rate: rate })); } catch (e) { }
+        renderPrices();
+      }
+    }).catch(function () { renderPrices(); });
   }
   document.querySelectorAll('[data-currency-pick]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -81,7 +106,7 @@
       renderPrices();
     });
   });
-  if (document.querySelector('.plan[data-mode]')) renderPrices();
+  if (document.querySelector('.plan[data-mode]')) { renderPrices(); loadRate(); }
 
   // A card's button opens WhatsApp with the chosen way of paying already written
   document.querySelectorAll('[data-choose]').forEach(function (a) {

@@ -17,6 +17,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 8v8M8 12h8"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-percent" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M19 5 5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18h2"/></symbol>
@@ -238,7 +239,7 @@
           <thead><tr><th scope="col">Item</th><th scope="col" class="us">Sanadak Store</th><th scope="col">Other platforms</th></tr></thead>
           <tbody>
             <tr><th scope="row">Commission on sales</th><td class="us">0%</td><td class="no">Up to 2% on top of card fees</td></tr>
-            <tr><th scope="row">A mobile app in your name</th><td class="us">Included</td><td>Top plans only or paid extra</td></tr>
+            <tr><th scope="row">A mobile app in your name</th><td class="us">Available at the cost of the Google and Apple accounts only</td><td>Top plans only or paid extra</td></tr>
             <tr><th scope="row">Loyalty, referrals and gift cards</th><td class="us">Included</td><td>Often paid apps</td></tr>
             <tr><th scope="row">Who sets the store up</th><td class="us">We do, products included</td><td>You, or a paid agency</td></tr>
             <tr><th scope="row">Every feature in one package</th><td class="us">Yes, no tiers</td><td>Features spread over pricier plans</td></tr>
@@ -256,25 +257,27 @@
       <div class="head-block reveal">
         <span class="kicker">Pricing</span>
         <h2>One package with everything, paid the way that suits you</h2>
-        <p>Every feature, no tiers and no add-ons: pay monthly, yearly with two months free, or buy once and own it.</p>
+        <p>Subscribe monthly or yearly with cloud hosting included, or buy once and own the system.</p>
       </div>
       <div class="price-controls">
         <div class="seg" role="group" aria-label="Currency">
-          <button type="button" data-currency-pick="usd" aria-pressed="true">US dollars</button>
-          <button type="button" data-currency-pick="egp" aria-pressed="false">Egyptian pounds</button>
+          <button type="button" data-currency-pick="egp" aria-pressed="true">Egyptian pounds</button>
+          <button type="button" data-currency-pick="usd" aria-pressed="false">US dollars</button>
         </div>
       </div>
+      <p class="rate-note" data-rate-note hidden></p>
       <div class="plans">
         <article class="plan reveal" data-mode="0">
           <h3>Monthly</h3>
           <p class="plan__for">Pay every month and stop whenever you like.</p>
-          <div class="plan__price"><b data-amount>99</b><span data-per>USD / month</span></div>
+          <div class="plan__price"><b data-amount>5,000</b><span data-per>EGP / month</span></div>
           <p class="plan__sub" data-sub></p>
           <ul class="ticks">
-            <li><svg><use href="#i-check"/></svg>Every Sanadak Store feature</li>
-            <li><svg><use href="#i-check"/></svg>Hosting, updates and support included</li>
-            <li><svg><use href="#i-check"/></svg>Android and iPhone app in your name</li>
+            <li><svg><use href="#i-check"/></svg>Every store and dashboard feature</li>
+            <li><svg><use href="#i-check"/></svg><span><b>Cloud hosting included</b>, with backups</span></li>
+            <li><svg><use href="#i-check"/></svg>Updates and support included</li>
             <li><svg><use href="#i-check"/></svg>No long contract</li>
+            <li class="addon"><svg><use href="#i-plus"/></svg><span>Store and driver apps, AI, ERP link and messages: <a href="#addons">switched on for a small fee</a></span></li>
           </ul>
           <a class="btn btn--outline btn--block" href="#contact" data-choose>Go monthly</a>
         </article>
@@ -282,53 +285,64 @@
           <span class="plan__ribbon">Best value: 2 months free</span>
           <h3>Yearly</h3>
           <p class="plan__for">Pay for 10 months, get 12, with free set-up.</p>
-          <div class="plan__price"><b data-amount>990</b><span data-per>USD / year</span></div>
+          <div class="plan__price"><b data-amount>50,000</b><span data-per>EGP / year</span></div>
           <p class="plan__sub" data-sub></p>
           <ul class="ticks">
-            <li><svg><use href="#i-check"/></svg>Every Sanadak Store feature</li>
-            <li><svg><use href="#i-check"/></svg>Hosting, updates and support included</li>
+            <li><svg><use href="#i-check"/></svg>Every store and dashboard feature</li>
+            <li><svg><use href="#i-check"/></svg><span><b>Cloud hosting included</b>, with backups</span></li>
             <li><svg><use href="#i-check"/></svg>Store set-up and product upload free</li>
-            <li><svg><use href="#i-check"/></svg>Priority support</li>
+            <li><svg><use href="#i-check"/></svg>Updates and priority support</li>
+            <li class="addon"><svg><use href="#i-plus"/></svg><span>Store and driver apps, AI, ERP link and messages: <a href="#addons">switched on for a small fee</a></span></li>
           </ul>
           <a class="btn btn--primary btn--block" href="#contact" data-choose>Go yearly</a>
         </article>
         <article class="plan reveal" data-mode="2">
           <h3>Buy once</h3>
           <p class="plan__for">Pay once and the system is yours for good.</p>
-          <div class="plan__price"><b data-amount>2,499</b><span data-per>USD one time</span></div>
+          <div class="plan__price"><b data-amount>75,000</b><span data-per>EGP one time</span></div>
           <p class="plan__sub" data-sub></p>
           <ul class="ticks">
-            <li><svg><use href="#i-check"/></svg>Every Sanadak Store feature</li>
-            <li><svg><use href="#i-check"/></svg>A year of support and updates free</li>
+            <li><svg><use href="#i-check"/></svg>Every store and dashboard feature</li>
+            <li><svg><use href="#i-check"/></svg><span><b>Cloud subscription</b>: hosting, backups and updates</span></li>
             <li><svg><use href="#i-check"/></svg>Store set-up and product upload free</li>
-            <li><svg><use href="#i-check"/></svg><span>On your server, or ours with hosting at <span data-hosting>USD 399</span> a year</span></li>
+            <li><svg><use href="#i-check"/></svg>A year of support free</li>
+            <li class="addon"><svg><use href="#i-plus"/></svg><span>Store and driver apps, AI, ERP link and messages: <a href="#addons">switched on for a small fee</a></span></li>
           </ul>
           <a class="btn btn--outline btn--block" href="#contact" data-choose>Buy once</a>
         </article>
       </div>
-      <div class="included reveal">
-        <h3>All of this comes with Sanadak Store, whichever way you pay</h3>
-        <ul class="ticks ticks--grid">
-          <li><svg><use href="#i-check"/></svg>Arabic and English store</li>
-          <li><svg><use href="#i-check"/></svg>Unlimited products and orders</li>
-          <li><svg><use href="#i-check"/></svg>Android and iPhone app in your name</li>
-          <li><svg><use href="#i-check"/></svg>Driver app</li>
-          <li><svg><use href="#i-check"/></svg>Every payment, delivery and pick-up option</li>
-          <li><svg><use href="#i-check"/></svg>Coupons, offers and bundles</li>
-          <li><svg><use href="#i-check"/></svg>Loyalty points, referrals and gift cards</li>
-          <li><svg><use href="#i-check"/></svg>Subscribe-and-save</li>
-          <li><svg><use href="#i-check"/></svg>Sanad, the AI assistant</li>
-          <li><svg><use href="#i-check"/></svg>E-invoicing</li>
-          <li><svg><use href="#i-check"/></svg>Several branches and warehouses</li>
-          <li><svg><use href="#i-check"/></svg>Link to your accounting system (ERP)</li>
-          <li><svg><use href="#i-check"/></svg>Sales, profit and stock reports</li>
-          <li><svg><use href="#i-check"/></svg>WhatsApp support</li>
-        </ul>
+
+      <div class="addons reveal" id="addons">
+        <div class="addons__col">
+          <h3>Included whichever way you pay</h3>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>Arabic and English store, unlimited products and orders</li>
+            <li><svg><use href="#i-check"/></svg>Every payment, delivery and branch pick-up option</li>
+            <li><svg><use href="#i-check"/></svg>Coupons, offers and bundles</li>
+            <li><svg><use href="#i-check"/></svg>Loyalty points, referrals and gift cards</li>
+            <li><svg><use href="#i-check"/></svg>Subscribe-and-save</li>
+            <li><svg><use href="#i-check"/></svg>Several branches and warehouses</li>
+            <li><svg><use href="#i-check"/></svg>Tax invoices and sales, profit and stock reports</li>
+            <li><svg><use href="#i-check"/></svg>WhatsApp support</li>
+          </ul>
+        </div>
+        <div class="addons__col addons__col--extra">
+          <h3>Add-ons switched on for a small fee</h3>
+          <p class="addons__why">These are services we pay other companies for, so you pay only their real cost, with no profit for us.</p>
+          <ul class="addon-list">
+            <li><svg><use href="#i-phone"/></svg><div><b>Store app on Android and iPhone</b><span>Google Play (about USD 25 once) and Apple (about USD 99 a year) fees, on accounts in your name.</span></div></li>
+            <li><svg><use href="#i-truck"/></svg><div><b>Driver app</b><span>Published on the same accounts, so no extra accounts to pay for.</span></div></li>
+            <li><svg><use href="#i-spark"/></svg><div><b>Sanad, the AI assistant</b><span>By use, at the AI provider's price (cents per question).</span></div></li>
+            <li><svg><use href="#i-mail"/></svg><div><b>SMS and WhatsApp messages</b><span>By the number of messages, at the provider's price. E-mail or Google sign-in cuts them a lot.</span></div></li>
+            <li><svg><use href="#i-link"/></svg><div><b>ERP link</b><span>A small set-up fee depending on your accounting software.</span></div></li>
+          </ul>
+        </div>
       </div>
+
       <div class="price-notes">
-        <div class="price-note"><b>No commission</b>Payment gateway, courier and SMS are your own contracts, so you pay their real price.</div>
-        <div class="price-note"><b>After year one when you buy once</b>Optional upkeep and updates at 20% of the price a year; the store keeps working either way.</div>
-        <div class="price-note"><b>App store accounts</b>Google Play and Apple accounts in your name; we publish the app to them.</div>
+        <div class="price-note"><b>No commission</b>Payment gateway and courier are your own contracts, so you pay their real price.</div>
+        <div class="price-note"><b>Buy once</b>The system is yours. The cloud subscription runs it on our servers and keeps copies of your data.</div>
+        <div class="price-note"><b>Dollar prices</b>Worked out from the pound price at today's exchange rate, so they can change from day to day.</div>
       </div>
       <div class="offer reveal">
         <div><h3>Launch offer: 50% off the first year</h3><p>For our first 3 clients, with a 14-day trial on the demo store.</p></div>

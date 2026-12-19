@@ -17,6 +17,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 8v8M8 12h8"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-percent" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M19 5 5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18h2"/></symbol>
@@ -246,7 +247,7 @@
           <thead><tr><th scope="col">البند</th><th scope="col" class="us">سندك ستور</th><th scope="col">المنصات الأخرى</th></tr></thead>
           <tbody>
             <tr><th scope="row">عمولة على المبيعات</th><td class="us">0%</td><td class="no">حتى 2% غير رسوم البطاقة</td></tr>
-            <tr><th scope="row">تطبيق موبايل باسمك</th><td class="us">موجود في الباقة</td><td>في الباقات الأغلى أو برسوم إضافية</td></tr>
+            <tr><th scope="row">تطبيق موبايل باسمك</th><td class="us">متاح بتكلفة حسابات Google وApple بس</td><td>في الباقات الأغلى أو برسوم إضافية</td></tr>
             <tr><th scope="row">الولاء والإحالة وبطاقات الهدايا</th><td class="us">موجودة بدون إضافات</td><td>غالبًا تطبيقات مدفوعة</td></tr>
             <tr><th scope="row">مين يجهّز المتجر</th><td class="us">إحنا، ونرفع منتجاتك</td><td>أنت بنفسك أو وكالة بفلوس</td></tr>
             <tr><th scope="row">كل المزايا في باقة واحدة</th><td class="us">أيوه، من غير باقات</td><td>المزايا موزعة على باقات أغلى</td></tr>
@@ -265,25 +266,27 @@
       <div class="head-block reveal">
         <span class="kicker">الأسعار</span>
         <h2>باقة واحدة فيها كل شيء، وادفع بالطريقة اللي تريحك</h2>
-        <p>كل المزايا من غير باقات ولا إضافات: اشترك شهريًا، أو سنويًا وخد شهرين مجانًا، أو اشتري مرة واحدة ويبقى النظام ملكك.</p>
+        <p>اشترك شهريًا أو سنويًا والاستضافة على الكلاود معاك، أو اشتري مرة واحدة ويبقى النظام ملكك.</p>
       </div>
       <div class="price-controls">
         <div class="seg" role="group" aria-label="العملة">
-          <button type="button" data-currency-pick="usd" aria-pressed="true">بالدولار</button>
-          <button type="button" data-currency-pick="egp" aria-pressed="false">بالجنيه المصري</button>
+          <button type="button" data-currency-pick="egp" aria-pressed="true">بالجنيه المصري</button>
+          <button type="button" data-currency-pick="usd" aria-pressed="false">بالدولار</button>
         </div>
       </div>
+      <p class="rate-note" data-rate-note hidden></p>
       <div class="plans">
         <article class="plan reveal" data-mode="0">
           <h3>شهري</h3>
           <p class="plan__for">ادفع كل شهر، ووقّف وقت ما تحب.</p>
-          <div class="plan__price"><b data-amount>99</b><span data-per>دولار / شهريًا</span></div>
+          <div class="plan__price"><b data-amount>5,000</b><span data-per>جنيه / شهريًا</span></div>
           <p class="plan__sub" data-sub></p>
           <ul class="ticks">
-            <li><svg><use href="#i-check"/></svg>كل مزايا سندك ستور</li>
-            <li><svg><use href="#i-check"/></svg>الاستضافة والتحديثات والدعم علينا</li>
-            <li><svg><use href="#i-check"/></svg>تطبيق أندرويد وآيفون باسم متجرك</li>
+            <li><svg><use href="#i-check"/></svg>كل مزايا المتجر ولوحة التحكم</li>
+            <li><svg><use href="#i-check"/></svg><span><b>شامل الاستضافة على الكلاود</b> والنسخ الاحتياطي</span></li>
+            <li><svg><use href="#i-check"/></svg>التحديثات والدعم علينا</li>
             <li><svg><use href="#i-check"/></svg>من غير عقد طويل</li>
+            <li class="addon"><svg><use href="#i-plus"/></svg><span>تطبيق المتجر والمناديب، والذكاء الاصطناعي، والربط مع ERP، والرسائل: <a href="#addons">تتفعّل برسم بسيط</a></span></li>
           </ul>
           <a class="btn btn--outline btn--block" href="#contact" data-choose>اشترك شهريًا</a>
         </article>
@@ -291,53 +294,64 @@
           <span class="plan__ribbon">الأوفر: شهرين مجانًا</span>
           <h3>سنوي</h3>
           <p class="plan__for">ادفع 10 شهور وخد 12، والتجهيز مجاني.</p>
-          <div class="plan__price"><b data-amount>990</b><span data-per>دولار / سنويًا</span></div>
+          <div class="plan__price"><b data-amount>50,000</b><span data-per>جنيه / سنويًا</span></div>
           <p class="plan__sub" data-sub></p>
           <ul class="ticks">
-            <li><svg><use href="#i-check"/></svg>كل مزايا سندك ستور</li>
-            <li><svg><use href="#i-check"/></svg>الاستضافة والتحديثات والدعم علينا</li>
+            <li><svg><use href="#i-check"/></svg>كل مزايا المتجر ولوحة التحكم</li>
+            <li><svg><use href="#i-check"/></svg><span><b>شامل الاستضافة على الكلاود</b> والنسخ الاحتياطي</span></li>
             <li><svg><use href="#i-check"/></svg>تجهيز المتجر ورفع منتجاتك مجانًا</li>
-            <li><svg><use href="#i-check"/></svg>أولوية في الدعم</li>
+            <li><svg><use href="#i-check"/></svg>التحديثات، وأولوية في الدعم</li>
+            <li class="addon"><svg><use href="#i-plus"/></svg><span>تطبيق المتجر والمناديب، والذكاء الاصطناعي، والربط مع ERP، والرسائل: <a href="#addons">تتفعّل برسم بسيط</a></span></li>
           </ul>
           <a class="btn btn--primary btn--block" href="#contact" data-choose>اشترك سنويًا</a>
         </article>
         <article class="plan reveal" data-mode="2">
           <h3>مرة واحدة</h3>
           <p class="plan__for">ادفع مرة واحدة، والنظام يبقى ملكك على طول.</p>
-          <div class="plan__price"><b data-amount>2,499</b><span data-per>دولار مرة واحدة</span></div>
+          <div class="plan__price"><b data-amount>75,000</b><span data-per>جنيه مرة واحدة</span></div>
           <p class="plan__sub" data-sub></p>
           <ul class="ticks">
-            <li><svg><use href="#i-check"/></svg>كل مزايا سندك ستور</li>
-            <li><svg><use href="#i-check"/></svg>سنة دعم وتحديثات مجانًا</li>
+            <li><svg><use href="#i-check"/></svg>كل مزايا المتجر ولوحة التحكم</li>
+            <li><svg><use href="#i-check"/></svg><span><b>اشتراك الكلاود</b>: الاستضافة والنسخ الاحتياطي والتحديثات</span></li>
             <li><svg><use href="#i-check"/></svg>تجهيز المتجر ورفع منتجاتك مجانًا</li>
-            <li><svg><use href="#i-check"/></svg><span>على سيرفرك، أو على سيرفرنا باستضافة <span data-hosting>399 دولار</span> سنويًا</span></li>
+            <li><svg><use href="#i-check"/></svg>سنة دعم مجانًا</li>
+            <li class="addon"><svg><use href="#i-plus"/></svg><span>تطبيق المتجر والمناديب، والذكاء الاصطناعي، والربط مع ERP، والرسائل: <a href="#addons">تتفعّل برسم بسيط</a></span></li>
           </ul>
           <a class="btn btn--outline btn--block" href="#contact" data-choose>اشتري مرة واحدة</a>
         </article>
       </div>
-      <div class="included reveal">
-        <h3>كل ده موجود في سندك ستور، في الطرق الثلاثة</h3>
-        <ul class="ticks ticks--grid">
-          <li><svg><use href="#i-check"/></svg>متجر بالعربي والإنجليزي</li>
-          <li><svg><use href="#i-check"/></svg>منتجات وطلبات بلا حدود</li>
-          <li><svg><use href="#i-check"/></svg>تطبيق أندرويد وآيفون باسمك</li>
-          <li><svg><use href="#i-check"/></svg>تطبيق المناديب</li>
-          <li><svg><use href="#i-check"/></svg>كل طرق الدفع والتوصيل والاستلام</li>
-          <li><svg><use href="#i-check"/></svg>كوبونات وعروض وباقات</li>
-          <li><svg><use href="#i-check"/></svg>نقاط الولاء والإحالة وبطاقات الهدايا</li>
-          <li><svg><use href="#i-check"/></svg>الاشتراك الدوري في المنتجات</li>
-          <li><svg><use href="#i-check"/></svg>المساعد الذكي «سند»</li>
-          <li><svg><use href="#i-check"/></svg>الفاتورة الضريبية الإلكترونية</li>
-          <li><svg><use href="#i-check"/></svg>أكتر من فرع ومخزن</li>
-          <li><svg><use href="#i-check"/></svg>ربط ببرنامج الحسابات (ERP)</li>
-          <li><svg><use href="#i-check"/></svg>تقارير المبيعات والأرباح والمخزون</li>
-          <li><svg><use href="#i-check"/></svg>دعم على واتساب</li>
-        </ul>
+
+      <div class="addons reveal" id="addons">
+        <div class="addons__col">
+          <h3>موجود في الطرق الثلاثة</h3>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>متجر بالعربي والإنجليزي، ومنتجات وطلبات بلا حدود</li>
+            <li><svg><use href="#i-check"/></svg>كل طرق الدفع والتوصيل والاستلام من الفرع</li>
+            <li><svg><use href="#i-check"/></svg>كوبونات وعروض وباقات</li>
+            <li><svg><use href="#i-check"/></svg>نقاط الولاء والإحالة وبطاقات الهدايا</li>
+            <li><svg><use href="#i-check"/></svg>الاشتراك الدوري في المنتجات</li>
+            <li><svg><use href="#i-check"/></svg>أكتر من فرع ومخزن</li>
+            <li><svg><use href="#i-check"/></svg>الفاتورة الضريبية وتقارير المبيعات والأرباح والمخزون</li>
+            <li><svg><use href="#i-check"/></svg>دعم على واتساب</li>
+          </ul>
+        </div>
+        <div class="addons__col addons__col--extra">
+          <h3>إضافات بتتفعّل برسم بسيط</h3>
+          <p class="addons__why">دي خدمات بندفع تكلفتها لشركات تانية، فبتدفع إنت تكلفتها الحقيقية بس، من غير أي ربح لينا.</p>
+          <ul class="addon-list">
+            <li><svg><use href="#i-phone"/></svg><div><b>تطبيق المتجر على أندرويد وآيفون</b><span>رسوم Google Play (حوالي 25 دولار مرة واحدة) وApple (حوالي 99 دولار في السنة)، على حساباتك باسمك.</span></div></li>
+            <li><svg><use href="#i-truck"/></svg><div><b>تطبيق المناديب</b><span>بيتنشر على نفس حساباتك، فمش هتدفع حسابات زيادة.</span></div></li>
+            <li><svg><use href="#i-spark"/></svg><div><b>الذكاء الاصطناعي «سند»</b><span>حسب الاستخدام، بسعر مزود الذكاء الاصطناعي (قروش لكل سؤال).</span></div></li>
+            <li><svg><use href="#i-mail"/></svg><div><b>رسائل SMS وواتساب</b><span>حسب عدد الرسائل، بسعر شركة الرسائل. الدخول بالبريد أو جوجل بيقلّلها كتير.</span></div></li>
+            <li><svg><use href="#i-link"/></svg><div><b>الربط مع ERP</b><span>رسم تفعيل بسيط حسب برنامج الحسابات اللي عندك.</span></div></li>
+          </ul>
+        </div>
       </div>
+
       <div class="price-notes">
-        <div class="price-note"><b>بدون عمولة</b>بوابة الدفع والشحن ورسائل SMS بعقدك أنت مباشرة، فبتدفع سعرها الحقيقي.</div>
-        <div class="price-note"><b>بعد السنة الأولى في الشراء مرة واحدة</b>صيانة وتحديثات اختيارية بـ 20% من السعر سنويًا، والمتجر يفضل شغال في كل الأحوال.</div>
-        <div class="price-note"><b>حسابات التطبيق</b>حساب Google Play وحساب Apple باسمك، ونرفع التطبيق عليهم.</div>
+        <div class="price-note"><b>بدون عمولة</b>بوابة الدفع والشحن بعقدك إنت مباشرة، فبتدفع سعرها الحقيقي.</div>
+        <div class="price-note"><b>الشراء مرة واحدة</b>النظام ملكك. اشتراك الكلاود هو اللي بيشغّله على سيرفراتنا ويحفظ نسخ بياناتك.</div>
+        <div class="price-note"><b>الأسعار بالدولار</b>بتتحسب من سعر الجنيه بسعر صرف النهارده، فممكن تتغيّر من يوم ليوم.</div>
       </div>
       <div class="offer reveal">
         <div><h3>عرض الإطلاق: خصم 50% على السنة الأولى</h3><p>لأول 3 عملاء، مع تجربة 14 يوم على المتجر التجريبي.</p></div>
