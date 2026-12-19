@@ -194,6 +194,10 @@ p { margin: 0 0 1em; }
 .plan__sub { color: var(--teal-ink); font-weight: 700; font-size: 14.5px; min-height: 48px; }
 .plan .ticks { margin: 18px 0 26px; flex: 1; }
 .plan .ticks li { font-size: 15.5px; }
+.included { margin: 34px auto 0; max-width: 1000px; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 28px 30px; }
+.included h3 { font-size: 20px; font-weight: 900; text-align: center; margin-bottom: 18px; }
+.ticks--grid { grid-template-columns: repeat(3, 1fr); gap: 10px 22px; margin: 0; }
+.ticks--grid li { font-size: 15.5px; }
 .price-notes { margin: 34px auto 0; max-width: 900px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .price-note { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; font-size: 15px; color: var(--ink-2); }
 .price-note b { display: block; color: var(--ink); margin-bottom: 4px; }
@@ -276,6 +280,7 @@ p { margin: 0 0 1em; }
   .strip ul { grid-template-columns: repeat(2, 1fr); }
   .shots { grid-template-columns: 1fr; }
   .price-notes { grid-template-columns: 1fr; }
+  .ticks--grid { grid-template-columns: repeat(2, 1fr); }
   .foot-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 620px) {
@@ -295,4 +300,6 @@ p { margin: 0 0 1em; }
   .lang { padding: 6px 10px; }
   .seg button { padding: 9px 12px; font-size: 15px; }
   .seg .save { display: none; }
+  .ticks--grid { grid-template-columns: 1fr; }
+  .included { padding: 22px 20px; }
 }

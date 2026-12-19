@@ -42,72 +42,57 @@
     });
   });
 
-  // Prices: AE and SA share the numbers (dirham / riyal), Egypt in pounds.
+  // Prices: one package with every feature, paid monthly, yearly or once; in US dollars or Egyptian pounds.
   var PRICES = {
-    gulf: { start: [199, 1990, 4999], grow: [399, 3990, 9999], pro: [799, 7990, 19999], setup: 999, hosting: 990 },
-    eg: { start: [1250, 12500, 30000], grow: [2500, 25000, 60000], pro: [5000, 50000, 120000], setup: 5000, hosting: 5000 }
+    usd: { amounts: [99, 990, 2499], setup: 249, hosting: 399 },
+    egp: { amounts: [2500, 25000, 60000], setup: 5000, hosting: 10000 }
   };
-  var CURRENCY = {
-    ae: { ar: 'درهم', en: 'AED', table: 'gulf' },
-    sa: { ar: 'ريال', en: 'SAR', table: 'gulf' },
-    eg: { ar: 'جنيه', en: 'EGP', table: 'eg' }
-  };
-  var PER = {
-    ar: ['/ شهريًا', '/ سنويًا', 'مرة واحدة'],
-    en: ['/ month', '/ year', 'one time']
-  };
+  var CUR = { usd: { ar: 'دولار', en: 'USD' }, egp: { ar: 'جنيه', en: 'EGP' } };
+  var PER = { ar: ['/ شهريًا', '/ سنويًا', 'مرة واحدة'], en: ['/ month', '/ year', 'one time'] };
+  function fmt(n) { return n.toLocaleString('en-US'); }
+  function money(n, c) { return lang === 'ar' ? fmt(n) + ' ' + c : c + ' ' + fmt(n); }
   var SUB = {
     ar: [
-      function (c, p) { return 'رسوم تجهيز ' + fmt(p.setup) + ' ' + c + ' مرة واحدة'; },
-      function (c, p, v) { return 'يعادل ' + fmt(Math.round(v / 12)) + ' ' + c + ' شهريًا — والتجهيز مجاني'; },
-      function (c, p, v) { return 'ملكك للأبد مع سنة دعم وتحديثات — بعدها صيانة اختيارية ' + fmt(Math.round(v * 0.2)) + ' ' + c + ' سنويًا'; }
+      function (t, c) { return 'رسوم تجهيز ' + money(t.setup, c) + ' مرة واحدة'; },
+      function (t, c) { return 'يعادل ' + money(Math.round(t.amounts[1] / 12), c) + ' شهريًا — وفّرت ' + money(t.amounts[0] * 12 - t.amounts[1], c); },
+      function (t, c) { return 'بعد السنة الأولى: صيانة اختيارية ' + money(Math.round(t.amounts[2] * 0.2), c) + ' سنويًا'; }
     ],
     en: [
-      function (c, p) { return 'One-time setup fee ' + c + ' ' + fmt(p.setup); },
-      function (c, p, v) { return 'Equals ' + c + ' ' + fmt(Math.round(v / 12)) + ' a month — setup free'; },
-      function (c, p, v) { return 'Yours for good, with a year of support and updates — then optional upkeep ' + c + ' ' + fmt(Math.round(v * 0.2)) + ' a year'; }
+      function (t, c) { return 'One-time set-up fee ' + money(t.setup, c); },
+      function (t, c) { return 'Equals ' + money(Math.round(t.amounts[1] / 12), c) + ' a month — you save ' + money(t.amounts[0] * 12 - t.amounts[1], c); },
+      function (t, c) { return 'After year one: optional upkeep ' + money(Math.round(t.amounts[2] * 0.2), c) + ' a year'; }
     ]
   };
-  function fmt(n) { return n.toLocaleString('en-US'); }
-  var state = { country: 'ae', mode: 0 };
+  var currency = 'usd';
   function renderPrices() {
-    var cur = CURRENCY[state.country]; var table = PRICES[cur.table]; var c = cur[lang];
-    document.querySelectorAll('[data-plan]').forEach(function (card) {
-      var v = table[card.getAttribute('data-plan')][state.mode];
-      card.querySelector('[data-amount]').textContent = fmt(v);
-      card.querySelector('[data-currency]').textContent = (lang === 'ar' ? c + ' ' : c + ' ') + PER[lang][state.mode];
-      card.querySelector('[data-sub]').textContent = SUB[lang][state.mode](c, table, v);
+    var t = PRICES[currency], c = CUR[currency][lang];
+    document.querySelectorAll('.plan[data-mode]').forEach(function (card) {
+      var m = +card.getAttribute('data-mode');
+      card.querySelector('[data-amount]').textContent = fmt(t.amounts[m]);
+      card.querySelector('[data-per]').textContent = c + ' ' + PER[lang][m];
+      card.querySelector('[data-sub]').textContent = SUB[lang][m](t, c);
     });
-    var hosting = document.querySelector('[data-hosting]');
-    if (hosting) hosting.textContent = lang === 'ar' ? fmt(table.hosting) + ' ' + c : c + ' ' + fmt(table.hosting);
+    document.querySelectorAll('[data-hosting]').forEach(function (h) { h.textContent = money(t.hosting, c); });
   }
-  document.querySelectorAll('[data-country]').forEach(function (b) {
+  document.querySelectorAll('[data-currency-pick]').forEach(function (b) {
     b.addEventListener('click', function () {
-      state.country = b.getAttribute('data-country');
-      document.querySelectorAll('[data-country]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      currency = b.getAttribute('data-currency-pick');
+      document.querySelectorAll('[data-currency-pick]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       renderPrices();
     });
   });
-  document.querySelectorAll('[data-mode]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.mode = +b.getAttribute('data-mode');
-      document.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      renderPrices();
-    });
-  });
-  if (document.querySelector('[data-plan]')) renderPrices();
+  if (document.querySelector('.plan[data-mode]')) renderPrices();
 
-  // "Choose this plan" opens WhatsApp with the plan already written
+  // A card's button opens WhatsApp with the chosen way of paying already written
   document.querySelectorAll('[data-choose]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      var card = a.closest('[data-plan]');
-      var name = card.querySelector('h3').textContent.trim();
-      var mode = document.querySelector('[data-mode][aria-pressed="true"]').textContent.trim();
-      var country = document.querySelector('[data-country][aria-pressed="true"]').textContent.trim();
+      var card = a.closest('.plan');
+      var way = card.querySelector('h3').textContent.trim();
+      var price = card.querySelector('[data-amount]').textContent + ' ' + card.querySelector('[data-per]').textContent;
       var text = lang === 'ar'
-        ? 'مرحبًا سندك، أريد الاشتراك في باقة ' + name + ' (' + mode + ' — ' + country + ') لسندك ستور.'
-        : 'Hello Sanadak, I would like the ' + name + ' plan (' + mode + ' — ' + country + ') of Sanadak Store.';
+        ? 'مرحبًا سندك، أريد الاشتراك في سندك ستور (' + way + ': ' + price + ').'
+        : 'Hello Sanadak, I would like Sanadak Store (' + way + ': ' + price + ').';
       window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
   });
