@@ -43,7 +43,9 @@
   });
 
   // Prices are set in Egyptian pounds; the dollar price is the pound price at today's exchange rate.
-  var EGP = { amounts: [7000, 50000, 75000], setup: 5000, cloud: 15000 };
+  // The cloud subscription of the one-time plan is set in dollars; in pounds it is shown at today's rate.
+  var EGP = { amounts: [7000, 60000, 80000], setup: 5000 };
+  var CLOUD_USD = 350;
   var FALLBACK_RATE = 54; // pounds per dollar, used only when the rate service does not answer
   var rate = { egpPerUsd: FALLBACK_RATE, date: null, live: false };
   var CUR = { egp: { ar: 'جنيه', en: 'EGP' }, usd: { ar: 'دولار', en: 'USD' } };
@@ -55,16 +57,22 @@
     var c = CUR[currency][lang], n = fmt(inCur(egp));
     return lang === 'ar' ? n + ' ' + c : c + ' ' + n;
   }
+  function cloudPrice() {
+    var usd = lang === 'ar' ? fmt(CLOUD_USD) + ' دولار' : 'USD ' + fmt(CLOUD_USD);
+    if (currency === 'usd') return usd;
+    var egp = fmt(Math.round(CLOUD_USD * rate.egpPerUsd / 50) * 50);
+    return lang === 'ar' ? usd + ' (حوالي ' + egp + ' جنيه)' : usd + ' (about EGP ' + egp + ')';
+  }
   var SUB = {
     ar: [
       function () { return 'شامل الاستضافة على الكلاود — رسوم تجهيز ' + money(EGP.setup) + ' مرة واحدة'; },
-      function () { return 'شامل الاستضافة على الكلاود — يعادل ' + money(Math.round(EGP.amounts[1] / 12)) + ' شهريًا، ووفّرت ' + money(EGP.amounts[0] * 12 - EGP.amounts[1] + EGP.setup) + ' (حوالي 5 شهور ورسوم التجهيز)'; },
-      function () { return '+ ' + money(EGP.cloud) + ' سنويًا اشتراك الكلاود (الاستضافة والنسخ الاحتياطي والتحديثات)'; }
+      function () { return 'شامل الاستضافة على الكلاود — يعادل ' + money(Math.round(EGP.amounts[1] / 12)) + ' شهريًا، ووفّرت ' + money(EGP.amounts[0] * 12 - EGP.amounts[1] + EGP.setup) + ' (أكتر من 3 شهور ورسوم التجهيز)'; },
+      function () { return '+ ' + cloudPrice() + ' سنويًا اشتراك الكلاود (الاستضافة والنسخ الاحتياطي والتحديثات)'; }
     ],
     en: [
       function () { return 'Cloud hosting included — one-time set-up fee ' + money(EGP.setup); },
-      function () { return 'Cloud hosting included — equals ' + money(Math.round(EGP.amounts[1] / 12)) + ' a month, you save ' + money(EGP.amounts[0] * 12 - EGP.amounts[1] + EGP.setup) + ' (about 5 months and the set-up fee)'; },
-      function () { return '+ ' + money(EGP.cloud) + ' a year cloud subscription (hosting, backups and updates)'; }
+      function () { return 'Cloud hosting included — equals ' + money(Math.round(EGP.amounts[1] / 12)) + ' a month, you save ' + money(EGP.amounts[0] * 12 - EGP.amounts[1] + EGP.setup) + ' (over 3 months and the set-up fee)'; },
+      function () { return '+ ' + cloudPrice() + ' a year cloud subscription (hosting, backups and updates)'; }
     ]
   };
   function renderPrices() {
@@ -74,7 +82,6 @@
       card.querySelector('[data-per]').textContent = CUR[currency][lang] + ' ' + PER[lang][m];
       card.querySelector('[data-sub]').textContent = SUB[lang][m]();
     });
-    document.querySelectorAll('[data-cloud]').forEach(function (el) { el.textContent = money(EGP.cloud); });
     var note = document.querySelector('[data-rate-note]');
     if (note) {
       note.hidden = currency !== 'usd';
